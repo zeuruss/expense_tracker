@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.env
+.idea/
+*.db
+*.sqlite3
+app/data/uploads/*
+!app/data/uploads/.gitkeep
