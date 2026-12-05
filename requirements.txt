@@ -7,3 +7,5 @@ python-multipart
 pandas
 pytest
 httpx
+
+python-dotenv
