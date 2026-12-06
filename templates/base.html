@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Трекер расходов</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+{% block scripts %}{% endblock %}
+<body>
+<nav>
+    {% if user and user.role == "admin" %}
+        <a href="/etl">ETL</a>
+    {% endif %}
+
+    {% if user %}
+        <span>Вы вошли как {{ user.username }}</span>
+        <a href="/expenses">Расходы</a>
+        <span style="nav-right">
+            <form class="inline" method="post" action="/api/logout">
+                <button type="submit">Выйти</button>
+            </form>
+        </span>
+    {% else %}
+        <a href="/login">Войти</a>
+        <a href="/register">Регистрация</a>
+    {% endif %}
+</nav>
+
+{% block content %}{% endblock %}
+</body>
+</html>

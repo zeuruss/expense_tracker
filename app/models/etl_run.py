@@ -7,8 +7,8 @@ from app.database import Base
 from app.models.users import User
 
 
-class ImportLog(Base):
-    __tablename__ = 'import_logs'
+class EtlRun(Base):
+    __tablename__ = 'etl_run'
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int | None] = mapped_column(ForeignKey('users.id'))
