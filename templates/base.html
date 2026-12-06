@@ -5,17 +5,17 @@
     <title>Трекер расходов</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
-{% block scripts %}{% endblock %}
 <body>
 <nav>
-    {% if user and user.role == "admin" %}
-        <a href="/etl">ETL</a>
-    {% endif %}
-
     {% if user %}
-        <span>Вы вошли как {{ user.username }}</span>
         <a href="/expenses">Расходы</a>
-        <span style="nav-right">
+
+        {% if user.role == "admin" %}
+            <a href="/etl">ETL</a>
+        {% endif %}
+
+        <span class="nav-right">
+            <span>Вы вошли как {{ user.username }}</span>
             <form class="inline" method="post" action="/api/logout">
                 <button type="submit">Выйти</button>
             </form>
@@ -27,5 +27,6 @@
 </nav>
 
 {% block content %}{% endblock %}
+{% block scripts %}{% endblock %}
 </body>
 </html>
