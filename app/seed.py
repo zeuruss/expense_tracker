@@ -5,12 +5,12 @@ from decimal import Decimal
 from sqlalchemy import func, select
 from app.database import engine, Base, SessionLocal
 from app.models import Category, Expense, User
-
+from app.auth import hash_password
 
 USERS = [
-    ('KhafizovAmir', hashlib.sha256('admin123'.encode()).hexdigest(), "admin"),
-    ('IvanovIvan', hashlib.sha256('user123'.encode()).hexdigest(), "user"),
-    ('PetrovPetr', hashlib.sha256('user456'.encode()).hexdigest(), "user"),
+    ('KhafizovAmir', hash_password('admin123'), "admin"),
+    ('IvanovIvan', hash_password('user123'), "user"),
+    ('PetrovPetr', hash_password('user456'), "user"),
 ]
 
 DEFAULT_CATEGORIES = ["Еда", "Транспорт", "Жилье", "Развлечения", "Подписки", "Другое"]
