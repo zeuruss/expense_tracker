@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Регистрация</h1>
+    {% if error == "exists" %}
+        <p class="error">Такой логин уже есть</p>
+    {% elif error == "invalid" %}
+        <p class="error">Логин от 4 до 50 символов, пароль - от 6 символов</p>
+    {% endif %}
+    <form method="post" action="/api/register">
+        <label>Логин: <input type="text" name="username" required></label>
+        <label>Пароль: <input type="password" name="password" required></label>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    <p>Уже есть аккаунт? <a href="/login">Вход</a></p>
+{% endblock %}
