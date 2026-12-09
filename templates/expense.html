@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Расход #{{ expense.id }}</h1>
+    <p><strong>Категория:</strong> {{ expense.category.name }}</p>
+    <p><strong>Сумма:</strong> {{ expense.amount }}</p>
+    <p><strong>Дата:</strong> {{ expense.spent_at }}</p>
+    <p><strong>Описание:</strong> {{ expense.description or "Нет описания" }}</p>
+    <a href="/expenses/{{ expense.id }}/edit">Редактировать</a>
+    <form method="post" action="/expenses/{{ expense.id }}/delete">
+        <button type="submit">Удалить</button>
+    </form>
+    <a href="/expenses">Назад</a>
+{% endblock %}
