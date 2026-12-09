@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Новый расход</h1>
+
+    <form id="expense-form" novalidate>
+        <label>Категория:
+            <select name="category_id">
+                {% for category in all_categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Сумма: <input type="number" name="amount" step="0.01"></label>
+        <label>Дата: <input type="date" name="spent_at"></label>
+        <label>Описание: <input type="text" name="description"></label>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <div id="expense-message"></div>
+    <a href="/expenses">К списку</a>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        const form = document.getElementById('expense-form');
+        const button = form.querySelector('button[type="submit"]');
+        const message = document.getElementById('expense-message');
+
+        const fieldsNames = {
+            category_id: 'Категория',
+            amount: 'Сумма',
+            spent_at: 'Дата',
+            description: 'Описание'
+        };
+
+        function validationMessage(error) {
+            const field = error.loc[error.loc.length - 1];
+            const label = fieldsNames[field] || 'Данные';
+            if (error.type === 'missing') {
+                return label + ': заполните данные';
+            }
+            if (field === 'category_id') {
+                return label + ': выберите категорию';
+            }
+            if (field === 'amount') {
+                return label + ': введите число больше 0 (до 2 знаков после запятой)';
+            }
+            if (field === 'spent_at') {
+                return label + ': выберите корректную дату';
+            }
+            if (field === 'description') {
+                return label + ': длина не более 255 символов';
+            }
+            return label + ': некорректное значение';
+        }
+
+        form.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            button.disabled = true;
+
+            message.className = '';
+            message.textContent = 'Отправка...';
+
+            const description = form.elements.description.value.trim();
+            const data = {
+                category_id: form.elements.category_id.value === '' ? null : Number(form.elements.category_id.value),
+                amount: form.elements.amount.value === '' ? null : form.elements.amount.value,
+                spent_at: form.elements.spent_at.value === '' ? null : form.elements.spent_at.value,
+                description: description === '' ? null : description
+            };
+
+            try {
+                const response = await fetch('/api/expenses', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+
+                const result = response.headers.get('content-type')?.includes('json') ? await response.json() : null;
+
+                if (response.ok) {
+                    message.className = 'success';
+                    message.textContent = 'Расход создан';
+                    form.reset();
+                } else {
+                    message.className = 'error';
+                    if (response.status === 422 && Array.isArray(result?.detail)) {
+                        message.textContent = result.detail.map(validationMessage).join('\n');
+                    } else {
+                        message.textContent = typeof result?.detail === 'string' ? result.detail : 'Не удалось создать расход';
+                    }
+                }
+            } catch (error) {
+                message.className = 'error';
+                message.textContent = 'Не удалось связаться с сервером';
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+{% endblock %}
