@@ -8,6 +8,7 @@ from app.routes.expenses import router as expenses_router
 from app.routes.api import router as api_router
 from app.seed import init_db
 from app.templates import templates
+from app.routes.etl import router as etl_router
 
 app = FastAPI()
 init_db()
@@ -16,6 +17,7 @@ app.include_router(auth_router)
 app.include_router(expenses_router)
 app.include_router(api_router)
 
+app.include_router(etl_router)
 @app.get("/", response_class=RedirectResponse)
 def root():
     return RedirectResponse("/expenses", status_code=302)

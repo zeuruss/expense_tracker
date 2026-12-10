@@ -4,6 +4,12 @@ from sqlalchemy.orm import Session
 from app.models.categories import Category
 from app.models.expenses import Expense
 from app.schemas import ExpenseInput
+from app.models.etl_run import EtlRun
+
+def get_etl_runs(db: Session, limit: int = 20):
+    return db.scalars(
+        select(EtlRun).order_by(EtlRun.finished_at.desc()).limit(limit)
+    ).all()
 
 def get_categories(db: Session):
     return db.scalars(select(Category).order_by(Category.id)).all()
