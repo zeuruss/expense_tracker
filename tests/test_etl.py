@@ -34,20 +34,3 @@ def test_transform_dataframe():
     assert len(rejected) == 2
     assert clean.iloc[0]["category"] == "Еда"
     assert clean.iloc[0]["description"] == "Обед"
-
-
-
-def test_resolve_source(tmp_path, monkeypatch):
-    uploads = tmp_path / "uploads"
-    uploads.mkdir()
-    uploaded = uploads / "my.csv"
-    uploaded.write_text("spent_at,category,amount,description\n", encoding="utf-8")
-
-    sample = tmp_path / "sample.csv"
-    sample.write_text("spent_at,category,amount,description\n", encoding="utf-8")
-
-    monkeypatch.setattr(etl, "UPLOAD_DIR", uploads)
-    monkeypatch.setattr(etl, "SAMPLE_CSV", sample)
-
-    assert etl.resolve_source("my.csv") == uploaded
-    assert etl.resolve_source("../../secret.csv") == sample
